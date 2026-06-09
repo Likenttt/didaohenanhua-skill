@@ -26,35 +26,113 @@
 | 俗语歇后语 | 10 |
 | **总计** | **149** |
 
-## 使用方法
+---
 
-### 1. 安装到 opencode
+## 安装
 
-将本仓库克隆到本地 skills 目录：
+### 一键安装（推荐）
 
 ```bash
-git clone git@github.com:Likenttt/didaohenanhua-skill.git ~/.opencode/skills/didaodidao-henan-hua
+npx didaodidao-henan-hua
 ```
 
-### 2. 调用示例
+交互式选择要安装的 AI 编程工具，或使用命令行参数：
+
+```bash
+# 安装到 OpenClaw (龙虾 🦞)
+npx didaodidao-henan-hua --openclaw
+
+# 安装到 Claude Code
+npx didaodidao-henan-hua --claude
+
+# 安装到所有支持的工具
+npx didaodidao-henan-hua --all
+
+# 查看所有选项
+npx didaodidao-henan-hua --help
+```
+
+### 支持的 AI 编程工具
+
+| 工具 | 命令参数 | 安装路径 |
+|------|----------|----------|
+| **OpenClaw (龙虾 🦞)** | `--openclaw` | `~/.openclaw/workspace/skills/` |
+| **Claude Code** | `--claude` | `~/.claude/skills/` |
+| **OpenCode** | `--opencode` | `~/.opencode/skills/` |
+| **Cursor** | `--cursor` | `~/.cursor/skills/` |
+| **Windsurf** | `--windsurf` | `~/.windsurf/skills/` |
+| **Aider** | `--aider` | `~/.aider/skills/` |
+| **Cline** | `--cline` | `~/.cline/skills/` |
+| **Continue** | `--continue` | `~/.continue/skills/` |
+| **Codeium** | `--codeium` | `~/.codeium/skills/` |
+| 自定义目录 | `--dir <path>` | 你指定的路径 |
+
+### 手动安装
+
+```bash
+# 克隆仓库
+git clone https://github.com/Likenttt/didaohenanhua-skill.git
+
+# 复制到对应工具的 skills 目录
+# OpenClaw (龙虾)
+cp -r didaodidao-henan-hua ~/.openclaw/workspace/skills/
+
+# Claude Code
+cp -r didaodidao-henan-hua ~/.claude/skills/
+
+# OpenCode
+cp -r didaodidao-henan-hua ~/.opencode/skills/
+
+# 其他工具类似，复制到对应 ~/.<tool>/skills/ 目录即可
+```
+
+---
+
+## 使用示例
+
+### OpenClaw (龙虾)
+
+```bash
+openclaw agent --message "把'这个产品很好用'改成河南口吻"
+openclaw agent --message "用河南话解释一下'得劲'是啥意思"
+```
+
+### Claude Code
+
+```bash
+claude "把'这个产品很好用'改成河南口吻"
+```
+
+### 其他工具
+
+在对应的 AI 编程工具中，直接输入以下提示词：
+
+- "把这段话改成河南口吻"
+- "用河南话解释一下这个方言词"
+- "写一个河南风格的短视频文案"
+- "用河南口吻锐评一下加班文化"
+
+### 改写示例
 
 **轻度改写（强度1）**
 ```
-用户：把"这个产品很好用，价格也合适"改成河南口吻。
+输入：这个产品很好用，价格也合适。
 输出：这东西用着怪得劲，价儿也不算虚，属于买了不后悔那种，中。
 ```
 
 **中度改写（强度2）**
 ```
-用户：用河南口吻锐评一下加班文化，100字以内。
+输入：加班太累了，老板天天让加班。
 输出：加班这事儿吧，偶尔赶项目中，天天赶项目就不中了。老板嘴上说奋斗，员工身上是电量告急。人不是烩面坯子，不能一直搁锅里煮。
 ```
 
 **方言词解释**
 ```
-用户："得劲"是啥意思？
+输入："得劲"是啥意思？
 输出：得劲就是舒服、爽、好用的意思。比如"这椅子坐着怪得劲"，就是说这椅子坐着很舒服。
 ```
+
+---
 
 ## 方言强度说明
 
@@ -79,12 +157,16 @@ git clone git@github.com:Likenttt/didaohenanhua-skill.git ~/.opencode/skills/did
 | 9 | 可 | 真、很 | ★★★☆☆ |
 | 10 | 弄啥嘞 | 干什么呢 | ★★★☆☆ |
 
+---
+
 ## 目录结构
 
 ```
 didaodidao-henan-hua/
 ├── SKILL.md                    # Skill 主文件
 ├── README.md                   # 本文件
+├── install.sh                  # 安装脚本
+├── package.json                # npm 包配置
 ├── wordcloud_data.json         # 词云数据（用于宣传图）
 ├── resources/
 │   ├── henan_lexicon.md        # 完整词库（149词）
@@ -94,6 +176,8 @@ didaodidao-henan-hua/
 └── tests/
     └── rewrite_cases.md        # 改写测试用例
 ```
+
+---
 
 ## 核心原则
 
@@ -112,6 +196,8 @@ didaodidao-henan-hua/
 - 写评论区锐评、生活吐槽
 - 品牌/产品在河南市场的本地化文案
 
+---
+
 ## 词云数据
 
 `wordcloud_data.json` 包含完整词云数据，可用于生成宣传图：
@@ -126,6 +212,8 @@ didaodidao-henan-hua/
 
 支持的分类：基础词汇、进阶词汇、高级词汇、语气词、食物、地名、俗语
 
+---
+
 ## License
 
 MIT
@@ -133,3 +221,5 @@ MIT
 ## 贡献
 
 欢迎提交 Issue 和 PR，一起完善河南方言词库！
+
+GitHub: https://github.com/Likenttt/didaohenanhua-skill

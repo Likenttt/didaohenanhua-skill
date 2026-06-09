@@ -1,0 +1,33 @@
+{
+  "name": "didaodidao-henan-hua",
+  "version": "1.0.0",
+  "description": "地地道道河南话 - 河南方言与本地化表达助手 Skill",
+  "main": "SKILL.md",
+  "bin": {
+    "install-henan-hua": "./install.sh"
+  },
+  "scripts": {
+    "install": "./install.sh"
+  },
+  "keywords": [
+    "henan",
+    "dialect",
+    "skill",
+    "claude",
+    "opencode",
+    "cursor",
+    "windsurf",
+    "ai",
+    "coding"
+  ],
+  "author": "Likenttt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Likenttt/didaohenanhua-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Likenttt/didaohenanhua-skill/issues"
+  },
+  "homepage": "https://github.com/Likenttt/didaohenanhua-skill#readme"
+}
