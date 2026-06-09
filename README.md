@@ -33,23 +33,23 @@
 ### 一键安装（推荐）
 
 ```bash
-npx didaodidao-henan-hua
+npx didaohenanhua
 ```
 
 交互式选择要安装的 AI 编程工具，或使用命令行参数：
 
 ```bash
 # 安装到 OpenClaw (龙虾 🦞)
-npx didaodidao-henan-hua --openclaw
+npx didaohenanhua --openclaw
 
 # 安装到 Claude Code
-npx didaodidao-henan-hua --claude
+npx didaohenanhua --claude
 
 # 安装到所有支持的工具
-npx didaodidao-henan-hua --all
+npx didaohenanhua --all
 
 # 查看所有选项
-npx didaodidao-henan-hua --help
+npx didaohenanhua --help
 ```
 
 ### 支持的 AI 编程工具
